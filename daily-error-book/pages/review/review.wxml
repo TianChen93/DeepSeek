@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:elif="{{error}}">
+    <!-- 题目信息 -->
+    <view class="card question-card">
+      <view class="meta-row">
+        <view class="subject-tag" style="background:{{error.subjectColor}};">{{error.subjectName}}</view>
+        <view class="tag tag-difficulty" style="color:{{error.difficultyColor}};border-color:{{error.difficultyColor}};">{{error.difficultyName}}</view>
+        <view class="tag tag-source">{{error.sourceName}}</view>
+      </view>
+
+      <view class="question-title">{{error.title}}</view>
+      <view wx:if="{{error.content}}" class="question-content">{{error.content}}</view>
+
+      <view wx:if="{{error.images && error.images.length > 0}}" class="image-list">
+        <image
+          wx:for="{{error.images}}"
+          wx:key="*this"
+          src="{{item}}"
+          mode="aspectFit"
+          class="question-image"
+          bindtap="previewImage"
+          data-src="{{item}}"
+        />
+      </view>
+
+      <view wx:if="{{error.knowledgePoints && error.knowledgePoints.length > 0}}" class="knowledge-list">
+        <view class="knowledge-label">知识点</view>
+        <view class="knowledge-tags">
+          <view wx:for="{{error.knowledgePoints}}" wx:key="*this" class="tag tag-knowledge">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="progress-section">
+        <view class="progress-text">复习进度 {{progressText}}</view>
+        <view class="progress-bar">
+          <view class="progress-inner" style="width:{{progressPercent}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 答案区域 -->
+    <view wx:if="{{showAnswer}}" class="card answer-card">
+      <view class="answer-block">
+        <view class="block-label correct-label">正确答案</view>
+        <view class="block-content">{{error.answer}}</view>
+      </view>
+      <view class="answer-block">
+        <view class="block-label wrong-label">我的答案</view>
+        <view class="block-content my-answer">{{error.myAnswer}}</view>
+      </view>
+      <view class="answer-block">
+        <view class="block-label">错误类型</view>
+        <view class="block-content">{{error.errorTypeName}}</view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-area">
+      <view wx:if="{{!showAnswer}}" class="btn btn-primary btn-block" bindtap="toggleAnswer" hover-class="btn-hover">查看答案</view>
+      <view wx:else class="btn-group">
+        <view class="btn btn-wrong btn-half" bindtap="markWrong" hover-class="btn-hover">答错了</view>
+        <view class="btn btn-correct btn-half" bindtap="markCorrect" hover-class="btn-hover">答对了</view>
+      </view>
+    </view>
+
+    <!-- 鼓励语 -->
+    <view class="tip-card">
+      <view class="tip-text">{{encouragement}}</view>
+    </view>
+  </block>
+</view>

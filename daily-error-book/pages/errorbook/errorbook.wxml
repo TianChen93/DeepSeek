@@ -1,0 +1,58 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-wrap">
+      <view class="search-icon">
+        <view class="search-circle"></view>
+        <view class="search-handle"></view>
+      </view>
+      <input class="search-input" placeholder="搜索题目或知识点" value="{{searchKey}}" bindinput="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 学科筛选栏 -->
+  <scroll-view class="subject-filter" scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+    <view class="subject-tag {{activeSubject === 'all' ? 'active' : ''}}" data-subject="all" bindtap="filterBySubject">全部</view>
+    <view wx:for="{{subjects}}" wx:key="key" class="subject-tag {{activeSubject === item.key ? 'active' : ''}}" data-subject="{{item.key}}" bindtap="filterBySubject">{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 错题列表 -->
+  <view class="error-list" wx:if="{{filteredErrors.length > 0}}">
+    <view class="error-item card" wx:for="{{filteredErrors}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail" bindlongpress="deleteError">
+      <view class="subject-bar" style="background:{{item.subjectColor}}"></view>
+      <view class="error-body">
+        <view class="error-title-row">
+          <text class="error-title">{{item.title}}</text>
+          <text class="mastered-tag" wx:if="{{item.mastered}}">已掌握</text>
+        </view>
+        <view class="tag-row">
+          <text class="tag tag-error-type">{{item.errorTypeName}}</text>
+          <text class="tag tag-difficulty" style="color:{{item.difficultyColor}};border-color:{{item.difficultyColor}}">{{item.difficultyName}}</text>
+          <text class="tag tag-source">{{item.sourceName}}</text>
+        </view>
+        <view class="knowledge-row" wx:if="{{item.displayKnowledgePoints.length > 0}}">
+          <text class="knowledge-tag" wx:for="{{item.displayKnowledgePoints}}" wx:for-item="kp" wx:key="*this">{{kp}}</text>
+        </view>
+        <view class="error-footer">
+          <text class="error-date">{{item.formattedDate}}</text>
+          <text class="review-progress">复习进度 {{item.reviewProgress}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="list-bottom-tip">共 {{filteredErrors.length}} 道错题</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon-wrap">
+      <view class="empty-icon-inner"></view>
+    </view>
+    <text class="empty-text">{{searchKey || activeSubject !== 'all' ? '没有找到匹配的错题' : '还没有错题，去录入第一道吧！'}}</text>
+    <view class="btn btn-primary empty-btn" bindtap="goToAdd" wx:if="{{!searchKey && activeSubject === 'all'}}">去录入</view>
+  </view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="fab" bindtap="goToAdd">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

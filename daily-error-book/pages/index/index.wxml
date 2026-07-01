@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 顶部欢迎区域 -->
+  <view class="card welcome-card">
+    <view class="date-row">
+      <view class="date-text">{{currentDate}}</view>
+      <view class="week-text">{{weekDay}}</view>
+    </view>
+    <view class="today-review">
+      <view class="review-num">{{totalReviews}}</view>
+      <view class="review-label">今日待复习</view>
+    </view>
+    <view class="quick-stats">
+      <view class="stat-item">
+        <view class="stat-num">{{totalErrors}}</view>
+        <view class="stat-label">总错题</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-num">{{masteredCount}}</view>
+        <view class="stat-label">已掌握</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日复习列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">今日复习</text>
+      <text class="badge" wx:if="{{totalReviews > 0}}">{{totalReviews}}</text>
+    </view>
+
+    <view wx:if="{{totalReviews > 0}}" class="review-list">
+      <view
+        class="card review-item"
+        wx:for="{{todayReviews}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goToReview"
+        hover-class="card-hover"
+      >
+        <view class="item-top">
+          <view class="subject-tag" style="background:{{item.subjectColor}};">{{item.subjectName}}</view>
+          <view class="item-title">{{item.title}}</view>
+        </view>
+        <view class="item-tags">
+          <view class="tag tag-error">{{item.errorTypeName}}</view>
+          <view class="tag tag-difficulty" style="color:{{item.difficultyColor}};border-color:{{item.difficultyColor}};">{{item.difficultyName}}</view>
+        </view>
+        <view class="item-progress">
+          <view class="progress-text">复习进度 {{item.progressText}}</view>
+          <view class="progress-bar">
+            <view class="progress-inner" style="width:{{item.progressPercent}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <view class="empty-circle"></view>
+      <view class="empty-text">今日复习已完成</view>
+      <view class="empty-sub">继续保持，加油！</view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">快捷操作</text>
+    </view>
+    <view class="action-row">
+      <view class="btn btn-primary action-btn" bindtap="goToAdd" hover-class="btn-hover">录入错题</view>
+      <view class="btn btn-outline action-btn" bindtap="goToErrorBook" hover-class="btn-hover">查看错题本</view>
+    </view>
+  </view>
+
+  <!-- 学习小贴士 -->
+  <view class="card tip-card">
+    <view class="tip-title">学习小贴士</view>
+    <view class="tip-text">{{tip}}</view>
+  </view>
+</view>

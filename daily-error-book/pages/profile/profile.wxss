@@ -1,0 +1,174 @@
+.container {
+  padding: 20rpx;
+  background: #F5F5F5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  padding-left: 14rpx;
+  border-left: 6rpx solid #4A90D9;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #4A90D9, #6FB0E5);
+  border-radius: 16rpx;
+  padding: 40rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 217, 0.3);
+}
+
+.user-avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.user-avatar.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.3);
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+}
+
+.placeholder-text {
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+
+.user-name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.user-sub {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 10rpx;
+}
+
+.logout-btn {
+  font-size: 26rpx;
+  color: #fff;
+  padding: 10rpx 28rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+  border-radius: 30rpx;
+  flex-shrink: 0;
+}
+
+/* 学习概览 */
+.overview-grid {
+  display: flex;
+}
+
+.overview-item {
+  flex: 1;
+  text-align: center;
+  padding: 10rpx 0;
+}
+
+.overview-item + .overview-item {
+  border-left: 1rpx solid #eee;
+}
+
+.overview-num {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #4A90D9;
+  line-height: 1.2;
+}
+
+.overview-label {
+  display: block;
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+/* 列表 */
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item.tap {
+  padding: 26rpx 8rpx;
+}
+
+.list-item.tap:active {
+  background: #f9f9f9;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.item-title {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.item-title.danger {
+  color: #e54d42;
+}
+
+.item-arrow {
+  font-size: 28rpx;
+  color: #ccc;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #4A90D9;
+}
+
+/* switch 开关覆盖 */
+switch {
+  transform: scale(0.85);
+}
+
+/* 底部版本号 */
+.version-text {
+  text-align: center;
+  font-size: 24rpx;
+  color: #bbb;
+  padding: 20rpx 0 50rpx;
+}

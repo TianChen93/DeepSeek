@@ -1,0 +1,93 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <block wx:if="{{userInfo}}">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}"></image>
+      <view class="user-avatar placeholder" wx:else>
+        <text class="placeholder-text">{{userInfo.nickName}}</text>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="user-sub">{{learnDays > 0 ? '已学习 ' + learnDays + ' 天' : '开始记录你的第一道错题吧'}}</text>
+      </view>
+      <view class="logout-btn" bindtap="onLogout">退出</view>
+    </block>
+    <block wx:else>
+      <view class="user-avatar placeholder" bindtap="onLogin">
+        <text class="placeholder-text">登录</text>
+      </view>
+      <view class="user-info" bindtap="onLogin">
+        <text class="user-name">点击登录</text>
+        <text class="user-sub">登录后同步学习数据</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 学习概览 -->
+  <view class="card">
+    <view class="overview-grid">
+      <view class="overview-item">
+        <text class="overview-num">{{stats.total}}</text>
+        <text class="overview-label">总错题</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-num">{{stats.mastered}}</text>
+        <text class="overview-label">已掌握</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-num">{{masteryRate}}%</text>
+        <text class="overview-label">掌握率</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置区域 -->
+  <view class="card">
+    <view class="card-title">设置</view>
+    <view class="list-item">
+      <view class="item-left">
+        <text class="item-title">复习提醒</text>
+      </view>
+      <switch checked="{{settings.reminder}}" bindchange="toggleReminder" color="#4A90D9" />
+    </view>
+    <view class="list-item" wx:if="{{settings.reminder}}">
+      <view class="item-left">
+        <text class="item-title">提醒时间</text>
+      </view>
+      <picker mode="time" value="{{settings.reminderTime}}" bindchange="onTimeChange">
+        <view class="picker-value">{{settings.reminderTime}}</view>
+      </picker>
+    </view>
+    <view class="list-item">
+      <view class="item-left">
+        <text class="item-title">自动安排复习</text>
+      </view>
+      <switch checked="{{settings.autoReview}}" bindchange="toggleAutoReview" color="#4A90D9" />
+    </view>
+  </view>
+
+  <!-- 功能区域 -->
+  <view class="card">
+    <view class="card-title">功能</view>
+    <view class="list-item tap" bindtap="onExportData">
+      <view class="item-left">
+        <text class="item-title">导出错题数据</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+    <view class="list-item tap" bindtap="onClearData">
+      <view class="item-left">
+        <text class="item-title danger">清空所有数据</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+    <view class="list-item tap" bindtap="onAbout">
+      <view class="item-left">
+        <text class="item-title">关于每日错题集</text>
+      </view>
+      <text class="item-arrow">></text>
+    </view>
+  </view>
+
+  <view class="version-text">每日错题集 v{{about.version}}</view>
+</view>

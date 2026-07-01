@@ -1,0 +1,100 @@
+<view class="page">
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{error}}">
+    <!-- 题目信息卡片 -->
+    <view class="card info-card">
+      <view class="tag-row">
+        <text class="tag tag-subject" style="background:{{error.subjectColor}}">{{error.subjectName}}</text>
+        <text class="tag tag-difficulty" style="color:{{error.difficultyColor}};border-color:{{error.difficultyColor}}">{{error.difficultyName}}</text>
+        <text class="tag tag-source">{{error.sourceName}}</text>
+        <text class="tag tag-error-type">{{error.errorTypeName}}</text>
+      </view>
+      <view class="error-title">{{error.title}}</view>
+      <view class="error-content" wx:if="{{error.content}}">{{error.content}}</view>
+      <view class="image-grid" wx:if="{{error.images.length > 0}}">
+        <image class="content-image" wx:for="{{error.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="previewImage" />
+      </view>
+      <view class="knowledge-row" wx:if="{{error.knowledgePoints.length > 0}}">
+        <text class="knowledge-label">知识点</text>
+        <view class="knowledge-tags">
+          <text class="knowledge-tag" wx:for="{{error.knowledgePoints}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 答案对比卡片 -->
+    <view class="card answer-card">
+      <view class="card-title">答案对比</view>
+      <view class="answer-row answer-right">
+        <view class="answer-label">正确答案</view>
+        <view class="answer-text">{{error.answer || '未填写'}}</view>
+      </view>
+      <view class="answer-row answer-wrong">
+        <view class="answer-label">我的答案</view>
+        <view class="answer-text">{{error.myAnswer || '未填写'}}</view>
+      </view>
+    </view>
+
+    <!-- 复习信息卡片 -->
+    <view class="card review-card">
+      <view class="card-title">复习信息</view>
+      <view class="info-row">
+        <text class="info-label">录入时间</text>
+        <text class="info-value">{{error.formattedCreatedAt}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">复习次数</text>
+        <text class="info-value">{{error.reviewCount}} / {{error.totalSteps}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">上次复习</text>
+        <text class="info-value">{{error.formattedLastReview}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">下次复习</text>
+        <text class="info-value">{{error.formattedNextReview}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">掌握状态</text>
+        <text class="info-value {{error.mastered ? 'status-mastered' : 'status-learning'}}">{{error.mastered ? '已掌握' : '复习中'}}</text>
+      </view>
+    </view>
+
+    <!-- 复习历史时间线 -->
+    <view class="card history-card">
+      <view class="card-title">复习历史</view>
+      <view class="timeline" wx:if="{{reviewHistoryDisplay.length > 0}}">
+        <view class="timeline-item" wx:for="{{reviewHistoryDisplay}}" wx:key="date">
+          <view class="timeline-dot {{item.correct ? 'dot-right' : 'dot-wrong'}}"></view>
+          <view class="timeline-line" wx:if="{{index < reviewHistoryDisplay.length - 1}}"></view>
+          <view class="timeline-content">
+            <text class="timeline-date">{{item.date}}</text>
+            <text class="timeline-result {{item.correct ? 'result-right' : 'result-wrong'}}">{{item.resultText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-history" wx:else>尚未复习</view>
+    </view>
+
+    <view class="bottom-placeholder"></view>
+  </block>
+
+  <!-- 不存在状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon-wrap">
+      <view class="empty-icon-inner"></view>
+    </view>
+    <text class="empty-text">错题不存在或已被删除</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar" wx:if="{{error}}">
+    <view class="btn btn-outline action-side" bindtap="onEdit">编辑</view>
+    <view class="btn btn-primary action-main" bindtap="goToReview">去复习</view>
+    <view class="btn btn-text-danger action-side" bindtap="onDelete">删除</view>
+  </view>
+</view>
